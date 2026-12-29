@@ -15,7 +15,7 @@
  */
 import { useState } from "react";
 import { Shield, ArrowLeft, AlertCircle, Loader2 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { authAPI } from "../services/api";
@@ -37,7 +37,7 @@ function Login() {
       const { data } = await authAPI.login(formData.email, formData.password);
       login(data.user, data.token);
       navigate("/dashboard");
-    } catch (err) {
+    } catch {
       setError("Invalid email or password. Please try again.");
     } finally {
       setLoading(false);
@@ -65,7 +65,7 @@ function Login() {
       </div>
 
       <div className="relative flex-1 flex items-center justify-center py-10">
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
@@ -171,7 +171,7 @@ function Login() {
             <Shield size={12} />
             256-bit encryption • Your data is secure
           </p>
-        </motion.div>
+        </Motion.div>
       </div>
     </div>
   );

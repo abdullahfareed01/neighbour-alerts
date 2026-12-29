@@ -9,7 +9,7 @@
  * LocationSection — both already built in Phase 2/3 scaffolding and reused
  * as-is rather than duplicated.
  */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { createElement, useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, AlertTriangle, Calendar, Clock, User, Eye } from "lucide-react";
 
@@ -41,7 +41,7 @@ function DetailRow({ icon: Icon, label, value }) {
   if (value == null || value === "") return null;
   return (
     <div className="flex items-start gap-2.5">
-      <Icon size={14} className="text-gray-400 dark:text-slate-500 shrink-0 mt-0.5" />
+      {createElement(Icon, { size: 14, className: "text-gray-400 dark:text-slate-500 shrink-0 mt-0.5" })}
       <div className="min-w-0">
         <p className="text-[10px] font-semibold text-gray-400 dark:text-slate-500 uppercase tracking-wide">
           {label}

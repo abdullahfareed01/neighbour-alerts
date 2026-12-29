@@ -44,7 +44,7 @@ export default function UserActions({
     setPending(true);
     try {
       await onSuspend?.(user.id);
-    } catch (_) {
+    } catch {
       // Parent surfaces the error via toast; just don't leave an
       // unhandled rejection behind (fire-and-forget click handler).
     } finally {
@@ -57,7 +57,7 @@ export default function UserActions({
     setPending(true);
     try {
       await onRestore?.(user.id);
-    } catch (_) {
+    } catch {
       // see note in runSuspend
     } finally {
       setPending(false);

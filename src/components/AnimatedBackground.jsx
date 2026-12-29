@@ -3,7 +3,7 @@ import { useTheme } from "../context/ThemeContext";
 
 export default function AnimatedBackground() {
   const canvasRef = useRef(null);
-  const { dark } = useTheme();
+  useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -198,7 +198,7 @@ export default function AnimatedBackground() {
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, []); // eslint-disable-line
+  }, []);
 
   return (
     <canvas

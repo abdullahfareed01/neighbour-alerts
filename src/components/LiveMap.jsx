@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/immutability */
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 
 const INCIDENT_TYPES = {
   theft: { color: "#ef4444", label: "Theft", icon: "🚨" },
@@ -17,7 +17,6 @@ function LiveMap({ darkMode, blur }) {
   const [incidents, setIncidents] = useState([]);
   const [selectedIncident, setSelectedIncident] = useState(0);
   const [nextChangeTime, setNextChangeTime] = useState(3000);
-  const animationRef = useRef(null);
   const timeRef = useRef(0);
 
   // Generate random incidents
@@ -109,12 +108,11 @@ function LiveMap({ darkMode, blur }) {
 
       // Draw incident markers
       incidents.forEach((incident) => {
-        drawIncidentMarker(ctx, canvas, incident, time, darkMode);
+        drawIncidentMarker(ctx, canvas, incident, time);
       });
 
       // Draw user location marker (pulsing)
-      // eslint-disable-next-line react-hooks/immutability
-      drawUserMarker(ctx, canvas, userLocation, time, darkMode);
+      drawUserMarker(ctx, canvas, userLocation, time);
 
       animationId = requestAnimationFrame(animate);
     };
@@ -175,7 +173,7 @@ function LiveMap({ darkMode, blur }) {
     });
   };
 
-  const drawUserMarker = (ctx, canvas, location, time, dark) => {
+  const drawUserMarker = (ctx, canvas, location, time) => {
     const x = canvas.width * location.x;
     const y = canvas.height * location.y;
     const pulse = Math.sin(time * 3) * 0.3 + 1;
@@ -217,7 +215,7 @@ function LiveMap({ darkMode, blur }) {
     ctx.stroke();
   };
 
-  const drawIncidentMarker = (ctx, canvas, incident, time, dark) => {
+  const drawIncidentMarker = (ctx, canvas, incident, time) => {
     const x = canvas.width * incident.x;
     const y = canvas.height * incident.y;
     const config = INCIDENT_TYPES[incident.type];
@@ -354,14 +352,14 @@ function LiveMap({ darkMode, blur }) {
       />
 
       {/* Map Attribution */}
-      <motion.div
+      <Motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
         className="fixed bottom-4 left-4 text-xs text-gray-500 dark:text-gray-600 z-10"
       >
         Live Safety Map © Neighbour Alerts
-      </motion.div>
+      </Motion.div>
     </>
   );
 }

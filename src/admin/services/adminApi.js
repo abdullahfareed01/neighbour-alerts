@@ -454,40 +454,6 @@ export const adminSettingsAPI = {
   },
 };
 
-// ─── Admin Settings ────────────────────────────────────────────────────────────
-// Phase 7 (Admin Settings). No backend yet, so preferences persist to
-// localStorage under their own key (separate from the admin session and
-// theme keys) — the same lightweight persistence approach
-// ThemeContext.jsx already uses for dark/light mode. Swapping in a real
-// backend later only means changing the two function bodies below.
-const ADMIN_SETTINGS_KEY = "na-admin-settings";
-
-const DEFAULT_ADMIN_SETTINGS = {
-  notifyNewIncident: true,
-  notifyStatusChange: false,
-  weeklySummary: true,
-};
-
-function readStoredSettings() {
-  try {
-    const raw = localStorage.getItem(ADMIN_SETTINGS_KEY);
-    return raw
-      ? { ...DEFAULT_ADMIN_SETTINGS, ...JSON.parse(raw) }
-      : { ...DEFAULT_ADMIN_SETTINGS };
-  } catch (_) {
-    return { ...DEFAULT_ADMIN_SETTINGS };
-  }
-}
-
-function writeStoredSettings(settings) {
-  try {
-    localStorage.setItem(ADMIN_SETTINGS_KEY, JSON.stringify(settings));
-  } catch (_) {
-    // Ignore write failures (e.g. private-browsing storage limits) —
-    // preferences just won't persist across reloads in that case.
-  }
-}
-
 export const adminAuthHelpers = {
   login: (token, admin) => {
     localStorage.setItem(ADMIN_TOKEN_KEY, token);

@@ -17,5 +17,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+        id: install
       - run: npm run lint
       - run: npm run build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}

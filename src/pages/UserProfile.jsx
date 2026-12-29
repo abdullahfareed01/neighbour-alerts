@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/set-state-in-effect */
 /**
  * UserProfile.jsx
  *
@@ -24,7 +23,7 @@
  *  text-gray-500 / dark:text-slate-400
  */
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { createElement, useState, useEffect, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -56,7 +55,7 @@ function StatBox({ label, value, colorCls, icon: Icon }) {
   return (
     <div className="bg-gray-50 dark:bg-na-hover rounded-xl p-3 border border-gray-100 dark:border-na-border flex items-center gap-3">
       <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${colorCls}`}>
-        <Icon size={17} className="text-white" />
+        {createElement(Icon, { size: 17, className: "text-white" })}
       </div>
       <div className="min-w-0">
         <p className="text-lg font-bold text-gray-800 dark:text-slate-100 leading-none">{value}</p>

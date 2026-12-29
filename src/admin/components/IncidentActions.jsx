@@ -23,7 +23,7 @@
  * project's pinned lucide-react version (see IncidentTable.jsx's header
  * comment for why) — no MoreVertical/Trash2/Filter here.
  */
-import { useState } from "react";
+import { createElement, useState } from "react";
 import { Search, ShieldCheck, CheckCircle2, X, Loader2 } from "lucide-react";
 import ConfirmDialog from "./ConfirmDialog";
 import { STATUS_VALUES, STATUS_LABEL } from "../constants/incidentStatus";
@@ -61,7 +61,7 @@ export default function IncidentActions({
     setPending(`status:${status}`);
     try {
       await onStatusChange?.(incident.id, status);
-    } catch (_) {
+    } catch {
       // The parent is responsible for surfacing the error (toast). We
       // just need to not leave an unhandled rejection behind, since this
       // is invoked from a fire-and-forget click handler below.
@@ -75,7 +75,7 @@ export default function IncidentActions({
     setPending("delete");
     try {
       await onDelete?.(incident.id);
-    } catch (_) {
+    } catch {
       // see note in runStatusChange
     } finally {
       setPending(null);
@@ -171,7 +171,7 @@ export default function IncidentActions({
                       : `${TONE_CLASS[tone]} disabled:opacity-50`
                   }`}
                 >
-                  {isPending ? <Loader2 size={15} className="animate-spin" /> : <Icon size={15} />}
+                  {isPending ? <Loader2 size={15} className="animate-spin" /> : createElement(Icon, { size: 15 })}
                   {isCurrent ? "Current status" : label}
                 </button>
               );

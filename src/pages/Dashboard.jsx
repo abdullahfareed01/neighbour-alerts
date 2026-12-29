@@ -120,15 +120,15 @@ export default function Dashboard() {
   const [showSplash, setShowSplash] = useState(() => {
     try {
       return !sessionStorage.getItem("na-splash-done");
-    } catch (_) {
+    } catch {
       return true;
     }
   });
   const handleSplashDone = useCallback(() => {
     try {
       sessionStorage.setItem("na-splash-done", "1");
-    } catch (_) {
-      _;
+    } catch {
+      // Session storage may be disabled; dismiss the splash for this mount anyway.
     }
     setShowSplash(false);
   }, []);
