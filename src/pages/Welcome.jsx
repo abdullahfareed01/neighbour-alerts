@@ -22,7 +22,7 @@
  *    existing "don't guess at unverified icon names" convention.
  */
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { Shield, ArrowRight, User } from "lucide-react";
 import ThemeToggle from "../components/ui/ThemeToggle";
 
@@ -48,34 +48,34 @@ export default function Welcome() {
       {/* Main content */}
       <div className="relative flex-1 flex flex-col items-center justify-center text-center">
         <div className="w-full max-w-sm mx-auto flex flex-col items-center">
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ type: "spring", stiffness: 200, delay: 0.05 }}
             className="w-20 h-20 rounded-3xl bg-gradient-to-br from-blue-600 to-violet-600 flex items-center justify-center shadow-xl shadow-blue-500/20 mb-6"
           >
             <Shield size={38} className="text-white" strokeWidth={2.2} />
-          </motion.div>
+          </Motion.div>
 
-          <motion.h1
+          <Motion.h1
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
             className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-slate-100"
           >
             Neighbour Alerts
-          </motion.h1>
+          </Motion.h1>
 
-          <motion.p
+          <Motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.22 }}
             className="mt-2 text-sm font-semibold text-blue-600 dark:text-blue-400"
           >
             Stay aware. Stay connected. Stay safe.
-          </motion.p>
+          </Motion.p>
 
-          <motion.p
+          <Motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.28 }}
@@ -83,9 +83,9 @@ export default function Welcome() {
           >
             See nearby safety alerts, report incidents, and help keep your
             community informed.
-          </motion.p>
+          </Motion.p>
 
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.36 }}
@@ -118,18 +118,18 @@ export default function Welcome() {
               <User size={16} />
               Create an Account
             </button>
-          </motion.div>
+          </Motion.div>
         </div>
       </div>
 
-      <motion.p
+      <Motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5 }}
         className="relative pb-6 text-center text-[11px] text-gray-400 dark:text-slate-500"
       >
         A community safety network built by neighbours, for neighbours.
-      </motion.p>
+      </Motion.p>
     </div>
   );
 }

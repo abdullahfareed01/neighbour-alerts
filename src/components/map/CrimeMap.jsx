@@ -462,7 +462,9 @@ function PopupController({ selectedId, markersRef, routeDoneSignal }) {
       p.options.autoClose = false;
       p.options.closeOnClick = false;
       mkr.openPopup();
-    } catch (_) {}
+    } catch {
+      // Leaflet may have already removed the popup during a selection change.
+    }
   }, []);
 
   // Close old popup / arm fallback whenever selection changes.
@@ -473,7 +475,9 @@ function PopupController({ selectedId, markersRef, routeDoneSignal }) {
     if (prevMkrRef.current) {
       try {
         prevMkrRef.current.closePopup();
-      } catch (_) {}
+      } catch {
+        // Leaflet may have already removed the popup during a selection change.
+      }
     }
     if (fallbackTimerRef.current) {
       clearTimeout(fallbackTimerRef.current);
